@@ -1,6 +1,6 @@
 # Airline check-in RPA: TypeScript compiled on the official Playwright image and
 # run as the unprivileged pwuser with the bundled Chromium.
-FROM mcr.microsoft.com/playwright:v1.65.1-noble AS build
+FROM mcr.microsoft.com/playwright:v1.66.1-noble AS build
 WORKDIR /app
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 COPY package.json package-lock.json ./
@@ -9,7 +9,7 @@ COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
 RUN npm run build
 
-FROM mcr.microsoft.com/playwright:v1.65.1-noble AS runtime
+FROM mcr.microsoft.com/playwright:v1.66.1-noble AS runtime
 WORKDIR /app
 ENV NODE_ENV=production \
     PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
